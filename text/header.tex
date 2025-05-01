@@ -1,0 +1,60 @@
+
+%------------------------------------------
+% Page layout and margins (formatting)
+%------------------------------------------
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+
+%------------------------------------------
+% Language, symbols, and float handling (formatting)
+%------------------------------------------
+\usepackage{latexsym}
+\usepackage{float}
+\usepackage{calc}
+\usepackage{natbib}
+% \usepackage{bbm} % Temporarily commented out
+
+%------------------------------------------
+% Mathematics packages (formatting)
+%------------------------------------------
+\usepackage{mathtools}
+\usepackage{amsthm,amssymb}
+
+\usepackage{xfrac}
+
+%------------------------------------------
+% Line spacing (formatting)
+%------------------------------------------
+\usepackage{setspace}
+\onehalfspacing
+
+%------------------------------------------
+% Fonts (formatting)
+%------------------------------------------
+\usepackage{mathpazo}
+\usepackage[T1]{fontenc}
+
+%------------------------------------------
+% Bibliography spacing (formatting)
+%------------------------------------------
+\setlength{\bibsep}{2pt plus 0.05ex}
+
+%------------------------------------------
+% Hyperlinks and PDF metadata (formatting)
+%------------------------------------------
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=true,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=false]
+ {hyperref}
+
+\usepackage{titlesec}
+
+% make \section use \large instead of \Large
+\titleformat*{\section}{\large\bfseries}
+
+% make \subsection use \normalsize instead of \large
+\titleformat*{\subsection}{\normalsize\bfseries}
+
+% make \subsubsection use \small
+\titleformat*{\subsubsection}{\small\bfseries}
+

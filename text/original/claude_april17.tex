@@ -1,0 +1,363 @@
+%% LyX 2.3.6.2 created this file.  For more info, see http://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[12pt]{article} 
+
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in}
+
+\usepackage{fancyhdr}
+\usepackage{babel}
+\usepackage{latexsym}
+\usepackage{float}
+\usepackage{calc}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{tablefootnote}
+\usepackage{setspace}
+\usepackage[authoryear]{natbib}
+\setstretch{1.2}
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=true,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=false]
+ {hyperref}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+\newcommand{\noun}[1]{\textsc{#1}}
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}[section]
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{plain}
+\newtheorem{prop}{\protect\propositionname}[section]
+\theoremstyle{plain}
+\newtheorem*{prop*}{\protect\propositionname}
+\theoremstyle{plain}
+\newtheorem{cor}{\protect\corollaryname}[section]
+\theoremstyle{plain}
+\newtheorem{assumption}{\protect\assumptionname}
+\theoremstyle{plain}
+\newtheorem*{assumption*}{\protect\assumptionname}
+\theoremstyle{plain}
+\newtheorem{fact}{\protect\factname}[section]
+\theoremstyle{plain}
+\newtheorem*{fact*}{\protect\factname}
+
+\theoremstyle{definition}
+\newtheorem{defn}{\protect\definitionname}[section]
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{definition}
+\newtheorem{example}{\protect\examplename}[section]
+\theoremstyle{definition}
+\newtheorem*{example*}{\protect\examplename}
+\theoremstyle{definition}
+\newtheorem{xca}{\protect\exercisename}[section]
+\theoremstyle{definition}
+\newtheorem*{xca*}{\protect\exercisename}
+\theoremstyle{definition}
+\newtheorem{sol}{\protect\solutionname}[section]
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\theoremstyle{remark}
+\newtheorem{rem}{\protect\remarkname}[section]
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{remark}
+\newtheorem{claim}{\protect\claimname}[section]
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\renewcommand\theenumi{(\roman{enumi})}
+\renewcommand\labelenumi{\theenumi}
+\usepackage{amsthm,amssymb}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+
+\renewcommand\qedsymbol{$\blacksquare$}
+\DeclareMathOperator*{\argmin}{arg\,min} % thin space, limits underneath in displays
+\DeclareMathOperator*{\argmax}{arg\,max} % thin space, limits underneath in displays
+\DeclareMathOperator*{\intr}{int}
+\DeclareMathOperator*{\epi}{epi}
+\DeclareMathOperator*{\co}{co}
+\DeclareMathOperator*{\ext}{ext}
+\DeclareMathOperator*{\Var}{Var}
+\DeclareMathOperator*{\Cov}{Cov}
+
+\usepackage{graphicx}
+\newcommand{\indep}{\rotatebox[origin=c]{90}{$\models$}}
+
+\renewcommand{\headrulewidth}{0.4pt}
+
+\@ifundefined{showcaptionsetup}{}{%
+ \PassOptionsToPackage{caption=false}{subfig}}
+\usepackage{subfig}
+\AtBeginDocument{
+  \def\labelitemi{\(\rhd\)}
+  \def\labelitemii{\(\triangleright\)}
+  \def\labelitemiii{\(\bullet\)}
+  \def\labelitemiv{\(\circ\)}
+}
+
+\makeatother
+
+\addto\captionsbritish{\renewcommand{\assumptionname}{Assumption}}
+\addto\captionsbritish{\renewcommand{\claimname}{Claim}}
+\addto\captionsbritish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsbritish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsbritish{\renewcommand{\examplename}{Example}}
+\addto\captionsbritish{\renewcommand{\exercisename}{Exercise}}
+\addto\captionsbritish{\renewcommand{\factname}{Fact}}
+\addto\captionsbritish{\renewcommand{\propositionname}{Proposition}}
+\addto\captionsbritish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsbritish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsbritish{\renewcommand{\theoremname}{Theorem}}
+\addto\captionsenglish{\renewcommand{\assumptionname}{Assumption}}
+\addto\captionsenglish{\renewcommand{\claimname}{Claim}}
+\addto\captionsenglish{\renewcommand{\corollaryname}{Corollary}}
+\addto\captionsenglish{\renewcommand{\definitionname}{Definition}}
+\addto\captionsenglish{\renewcommand{\examplename}{Example}}
+\addto\captionsenglish{\renewcommand{\exercisename}{Exercise}}
+\addto\captionsenglish{\renewcommand{\factname}{Fact}}
+\addto\captionsenglish{\renewcommand{\propositionname}{Proposition}}
+\addto\captionsenglish{\renewcommand{\remarkname}{Remark}}
+\addto\captionsenglish{\renewcommand{\solutionname}{Solution}}
+\addto\captionsenglish{\renewcommand{\theoremname}{Theorem}}
+\providecommand{\assumptionname}{Assumption}
+\providecommand{\claimname}{Claim}
+\providecommand{\corollaryname}{Corollary}
+\providecommand{\definitionname}{Definition}
+\providecommand{\examplename}{Example}
+\providecommand{\exercisename}{Exercise}
+\providecommand{\factname}{Fact}
+\providecommand{\propositionname}{Proposition}
+\providecommand{\remarkname}{Remark}
+\providecommand{\solutionname}{Solution}
+\providecommand{\theoremname}{Theorem}
+
+\usepackage{mathpazo}
+\usepackage{domitian}
+\usepackage[T1]{fontenc}
+\let\oldstylenums\oldstyle
+
+
+%\usepackage{breakurl}
+%\setlength{\bibsep}{6pt plus 0.2ex}
+\setlength{\bibsep}{2pt plus 0.05ex}
+\usepackage{breakurl}
+\usepackage{pdflscape}
+
+\makeatother
+\sloppy
+%-------------------------------------------------------------
+\begin{document}
+\title{\onehalfspacing{}\textbf{Use LyX for typesetting: A template for empirical research
+papers}}
+\author{Aleksandr Gevorkian\thanks{\smallskip{}
+First Author: First University; e-mail: \protect\href{mailto:author@placeholderuniversity.edu}{author@placeholderuniversity.edu}.
+Second Author: Another University; e-mail: \protect\href{mailto:author@placeholderuniversity.edu}{author@placeholderuniversity.edu}.}}
+\date{\today}
+
+\maketitle
+%\medskip{}
+
+\section{Introduction}
+A competition guides the analysis. Exporters operate under de minimis rules and sell to heterogeneous consumer groups that differ in their preferences for direct-to-consumer imports and in their preferences across sellers of these goods. When a shipment’s value exceeds the de minimis threshold, it becomes subject to an ad valorem tariff and a per-shipment administrative fee. The latter functions like a specific tariff, except that its revenue finances the administrative costs of processing above-threshold shipments rather than being rebated to consumers. In this context, the commonly studied linear tariffs are fully passed through to final consumers. However, the de minimis tax notch generates terms-of-trade gains: a range of exporters who, in the absence of tariffs, would have set prices above the threshold now lower them and bunch at the threshold. This policy is preferable to free trade when the distribution of imported shipments is skewed toward lower values.\newline
+
+The framework informs the empirical analysis of §321 and the direct shipments to final consumers to which this policy is closely tied. The distribution of shipments across package values by consumer groups—defined by zip codes based on median income or the share of non-white residents—reveals relative preferences for direct and de minimis shipments. This information suffices to provide a first-order approximation of consumer losses from eliminating de minimis, assuming complete pass-through. For exact welfare calculations using the model, we require the demand substitution elasticity across shipments from different origins, which we define as China and the Rest of the World (RW). We identify these parameters by exploiting shifts in bunching around the de minimis threshold due to policy changes, analogous to the public economics approach that estimates labor supply elasticities from notches in the tax schedule (Kleven and Waseem, 2013).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{prop}
+\label{prop:BGP}Suppose $F_{t}\left(K_{t},H_{t}\right)=\hat{F}\left(K_{t},\left(1+g\right)^{t}H_{t}\right)$
+and the production function has constant returns to scale. Then, the
+model permits a balanced growth path if and only if, for $\sigma>0$,
+\[
+U\left(C,H\right)=\begin{cases}
+\frac{\left(Ce^{-v\left(H\right)}\right)^{1-\sigma}-1}{1-\sigma}+a & \textrm{if }\sigma\neq0\\
+\log C-v\left(H\right)+a & \textrm{if }\sigma=1
+\end{cases}
+\]
+with $a$ being some constant.
+\end{prop}
+%
+
+\begin{proof}
+We only prove sufficiency where we assume that $F_{t}$ is strictly
+concave and $v$ is strictly convex, and they both satisfy the Inada
+conditions. We consider the case where $\sigma\neq1$ and we will
+find that the same expression applies by setting $\sigma=1$.\newline
+
+Given the functional form for $U$:
+\begin{align*}
+U_{C} & =e^{-v\left(H_{t}\right)}\left(C_{t}e^{-v\left(H_{t}\right)}\right)^{-\sigma},\\
+U_{H} & =-v'\left(H_{t}\right)C_{t}e^{-v\left(H_{t}\right)}\left(Ce_{t}^{-v\left(H_{t}\right)}\right)^{-\sigma}.
+\end{align*}
+Hence, the intratemporal condition becomes
+\begin{align}
+F_{H,t}\left(K_{t},H_{t}\right) & =-\frac{-v'\left(H_{t}\right)C_{t}e^{-v\left(H_{t}\right)}\left(Ce_{t}^{-v\left(H_{t}\right)}\right)^{-\sigma}}{e^{-v\left(H_{t}\right)}\left(C_{t}e^{-v\left(H_{t}\right)}\right)^{-\sigma}}\nonumber \\
+ & =C_{t}v'\left(H_{t}\right).\label{eq:RBC-intra}
+\end{align}
+The Euler equation is now
+\begin{align}
+U_{C,t} & =\beta U_{C,t+1}F_{K,t+1}\nonumber \\
+\Rightarrow e^{-v\left(H_{t}\right)}\left(C_{t}e^{-v\left(H_{t}\right)}\right)^{-\sigma} & =\beta e^{-v\left(H_{t+1}\right)}\left(C_{t+1}e^{-v\left(H_{t+1}\right)}\right)^{-\sigma}F_{K,t+1}\left(K_{t+1},H_{t+1}\right)\nonumber \\
+\Leftrightarrow C_{t}^{-\sigma}\left(e^{-v\left(H_{t}\right)}\right)^{1-\sigma} & =\beta C_{t+1}^{-\sigma}\left(e^{-v\left(H_{t+1}\right)}\right)^{1-\sigma}F_{K,t+1}\left(K_{t+1},H_{t+1}\right).\label{eq:RBC-EE}
+\end{align}
+The feasibility condition becomes
+\begin{equation}
+K_{t+1}=F_{t}\left(K_{t},H_{t}\right)-C_{t}.\label{eq:RBC-Feasibility}
+\end{equation}
+That the productivity shock is labour augmenting means that
+\[
+F_{t}\left(K_{t},H_{t}\right)=\hat{F}\left(K_{t},\left(1+g\right)^{t}H_{t}\right).
+\]
+Define detrended variables:
+\begin{equation}
+k_{t}\coloneqq\frac{K_{t}}{\left(1+g\right)^{t}},\ c_{t}\coloneqq\frac{C_{t}}{\left(1+g\right)^{t}}.\label{eq:RBC-detrended}
+\end{equation}
+Then,
+\begin{align*}
+F_{H,t}\left(K_{t},H_{t}\right) & =\left(1+g\right)^{t}\hat{F}_{H}\left(K_{t},\left(1+g\right)^{t}H_{t}\right)\\
+ & =\left(1+g\right)^{t}\hat{F}_{H}\left(\frac{K_{t}}{\left(1+g\right)^{t}},H_{t}\right)\\
+ & =\left(1+g\right)^{t}\hat{F}_{H}\left(k_{t},H_{t}\right),
+\end{align*}
+where, in the second line, we used the fact that $\hat{F}_{H}$ is
+homogeneous of degree zero (since $\hat{F}$ is constant returns to
+scale). We also have 
+\begin{align*}
+F_{K,t+1}\left(K_{t+1},H_{t+1}\right) & =\hat{F}_{K}\left(K_{t+1},\left(1+g\right)^{t+1}H_{t+1}\right)\\
+ & =\hat{F}_{K}\left(\frac{K_{t+1}}{\left(1+g\right)^{t+1}},H_{t+1}\right)\\
+ & =\hat{F}_{K}\left(k_{t+1},H_{t+1}\right),
+\end{align*}
+where we used the fact that $\hat{F}_{K}$ is homogeneous of degree zero.\\
+
+Using this detrended notation, the intratemporal condition, (\ref{eq:RBC-intra}),
+can be written as 
+\begin{align}
+\left(1+g\right)^{t}\hat{F}_{H}\left(k_{t},H_{t}\right) & =C_{t}v'\left(H_{t}\right)\nonumber \\
+\Leftrightarrow\hat{F}_{H}\left(k_{t},H_{t}\right) & =c_{t}v'\left(H_{t}\right).\label{eq:RBC-intra2}
+\end{align}
+Similarly, the Euler equation, (\ref{eq:RBC-EE}), can be written
+as
+\begin{align}
+C_{t}^{-\sigma}\left(e^{-v\left(H_{t}\right)}\right)^{1-\sigma} & =\beta C_{t+1}^{-\sigma}\left(e^{-v\left(H_{t+1}\right)}\right)^{1-\sigma}\hat{F}_{K}\left(k_{t+1},H_{t+1}\right)\nonumber \\
+\Leftrightarrow\left(\frac{C_{t}}{\left(1+g\right)^{t}}\right)^{-\sigma}\left(e^{-v\left(H_{t}\right)}\right)^{1-\sigma} & =\beta\left(\frac{C_{t+1}}{\left(1+g\right)^{t+1}}\left(1+g\right)\right)^{-\sigma}\left(e^{-v\left(H_{t+1}\right)}\right)^{1-\sigma}\hat{F}_{K}\left(k_{t+1},H_{t+1}\right)\nonumber \\
+\Leftrightarrow c_{t}^{-\sigma}\left(e^{-v\left(H_{t}\right)}\right)^{1-\sigma}\left(1+g\right)^{\sigma} & =\beta c_{t+1}^{-\sigma}\left(e^{-v\left(H_{t+1}\right)}\right)^{1-\sigma}\hat{F}_{K}\left(k_{t+1},H_{t+1}\right).\label{eq:RBC-EE2}
+\end{align}
+Finally, the feasibility condition, (\ref{eq:RBC-Feasibility}), can
+be written as
+\begin{align}
+\frac{K_{t+1}}{\left(1+g\right)^{t+1}}\left(1+g\right) & =\frac{1}{\left(1+g\right)^{t}}F_{t}\left(K_{t},H_{t}\right)-\frac{C_{t}}{\left(1+g\right)^{t}}\nonumber \\
+\Leftrightarrow k_{t+1}\left(1+g\right) & =\frac{1}{\left(1+g\right)^{t}}\hat{F}\left(K_{t},\left(1+g\right)^{t}H_{t}\right)-c_{t}\nonumber \\
+ & =\hat{F}\left(k_{t},H_{t}\right)-c_{t}.\label{eq:RBC-Feasibility2}
+\end{align}
+
+On the balanced growth path, in the steady state, $H_{t+1}=H_{t}=\bar{H}$,
+$k_{t+1}=k_{t}=\bar{k}$ and $c_{t+1}=c_{t}=\bar{c}$ (this is why
+we introduced the detrended variables). Thus, (\ref{eq:RBC-intra2})
+simplifies to
+\begin{align}
+\hat{F}_{H}\left(\bar{k},\bar{H}\right) & =\bar{c}v'\left(\bar{H}\right),\label{eq:RBC-intra3}
+\end{align}
+and (\ref{eq:RBC-EE2}) simplifies to
+\begin{align}
+\bar{c}^{-\sigma}\left(e^{-v\left(\bar{H}\right)}\right)^{1-\sigma}\left(1+g\right)^{\sigma} & =\beta\bar{c}^{-\sigma}\left(e^{-v\left(\bar{H}\right)}\right)^{1-\sigma}\hat{F}_{K}\left(\bar{k},\bar{H}\right)\nonumber \\
+\Leftrightarrow\left(1+g\right)^{\sigma} & =\beta\hat{F}_{K}\left(\bar{k},\bar{H}\right),\label{eq:RBC-EE3}
+\end{align}
+and (\ref{eq:RBC-Feasibility2}) simplifies to
+\begin{equation}
+\bar{k}\left(1+g\right)=\hat{F}\left(\bar{k},\bar{H}\right)-\bar{c}.\label{eq:RBC-feasibility3}
+\end{equation}
+So, we now have three equations, (\ref{eq:RBC-intra3}), (\ref{eq:RBC-EE3})
+and (\ref{eq:RBC-feasibility3}), and three unknowns ($\bar{H}$,
+$\bar{k}$ and $\bar{c}$). It remains to show that there exists a
+(unique) solution to this system of equations.
+
+Since $\hat{F}_{K}$ is homogeneous of degree zero, (\ref{eq:RBC-EE3})
+can be written as
+\begin{equation}
+\left(1+g\right)^{\sigma}=\beta\hat{F}_{K}\left(\frac{\bar{k}}{\bar{H}},1\right).\label{eq:RBC-EE4}
+\end{equation}
+Assuming that $F$ is strictly concave, then $\hat{F}_{K}$ is strictly
+decreasing in its first argument so there can be at most one value
+of $\bar{k}/\bar{H}$ that solves the equation. That the solution
+exists is ensured if we impose Inada conditions on $F$. Moreover,
+since the left-hand side is a constant, it must be that $\bar{k}/\bar{H}$
+is a constant as values of $\bar{k}$ and/or $\bar{H}$ changes.
+
+Eliminating $\bar{c}$ from (\ref{eq:RBC-intra3}) and (\ref{eq:RBC-feasibility3})
+yields
+\begin{align*}
+\hat{F}_{H}\left(\bar{k},\bar{H}\right) & =\left(\hat{F}\left(\bar{k},\bar{H}\right)-\bar{k}\left(1+g\right)\right)v'\left(\bar{H}\right)\\
+\Leftrightarrow\hat{F}_{H}\left(\frac{\bar{k}}{\bar{H}},1\right) & =\left(\bar{H}\hat{F}\left(\frac{\bar{k}}{\bar{H}},1\right)-\bar{k}\left(1+g\right)\right)v'\left(\bar{H}\right)\\
+\Leftrightarrow\frac{1}{v'\left(\bar{H}\right)\bar{H}} & =\frac{1}{\hat{F}_{H}\left(\frac{\bar{k}}{\bar{H}},1\right)}\left(\hat{F}\left(\frac{\bar{k}}{\bar{H}},1\right)-\frac{\bar{k}}{\bar{H}}\left(1+g\right)\right).
+\end{align*}
+As argued before, $\bar{k}/\bar{H}$ is constant so that the right-hand
+side is constant. Assuming that $v$ is strictly convex, $v'$ is
+strictly increasing so that $v'\left(\bar{H}\right)\bar{H}$ is strictly
+increasing in $\bar{H}$; i.e. the left-hand side is strictly decreasing
+in $\bar{H}$. Thus, there is at most one value of $\bar{H}$ that
+satisfies the equation above. We can then assume Inada condition on
+$v$ to ensure such a unique solution exists. This allows us to back
+out $\bar{k}$ from the fact we know $\bar{k}/\bar{H}$ from (\ref{eq:RBC-EE4}).
+Then, we can derive $\bar{c}$ using either (\ref{eq:RBC-intra3})
+or (\ref{eq:RBC-feasibility3}). Hence, we conclude that there exists
+steady state in detrended notation exists. But this means that $K_{t}$
+and $C_{t}$ both grow at rate $g$ in the steady state, while $H_{t}$
+remains constant in the steady state. 
+\end{proof}
+\begin{rem}
+For the proof in the other direction (i.e. necessity), see Fernando's
+Problem Set 4, Q1 (viii).
+\end{rem}
+As argued before, $\bar{k}/\bar{H}$ is constant so that the right-hand
+side is constant. Assuming that $v$ is strictly convex, $v'$ is
+strictly increasing so that $v'\left(\bar{H}\right)\bar{H}$ is strictly
+increasing in $\bar{H}$; i.e. the left-hand side is strictly decreasing
+in $\bar{H}$. Thus, there is at most one value of $\bar{H}$ that
+satisfies the equation above. We can then assume Inada condition on
+$v$ to ensure such a unique solution exists. This allows us to back
+out $\bar{k}$ from the fact we know $\bar{k}/\bar{H}$ from (\ref{eq:RBC-EE4}).
+Then, we can derive $\bar{c}$ using either (\ref{eq:RBC-intra3})
+or (\ref{eq:RBC-feasibility3}). Hence, we conclude that there exists
+steady state in detrended notation exists. But this means that $K_{t}$
+and $C_{t}$ both grow at rate $g$ in the steady state, while $H_{t}$
+remains constant in the steady state. As argued before, $\bar{k}/\bar{H}$ is constant so that the right-hand
+side is constant. Assuming that $v$ is strictly convex, $v'$ is
+strictly increasing so that $v'\left(\bar{H}\right)\bar{H}$ is strictly
+increasing in $\bar{H}$; i.e. the left-hand side is strictly decreasing
+in $\bar{H}$. Thus, there is at most one value of $\bar{H}$ that
+satisfies the equation above. We can then assume Inada condition on
+$v$ to ensure such a unique solution exists. This allows us to back
+out $\bar{k}$ from the fact we know $\bar{k}/\bar{H}$ from (\ref{eq:RBC-EE4}).
+Then, we can derive $\bar{c}$ using either (\ref{eq:RBC-intra3})
+or (\ref{eq:RBC-feasibility3}). Hence, we conclude that there exists
+steady state in detrended notation exists. But this means that $K_{t}$
+and $C_{t}$ both grow at rate $g$ in the steady state, while $H_{t}$
+remains constant in the steady state. But this means that $K_{t}$
+and $C_{t}$ both grow at rate $g$ in the steady state, while $H_{t}$
+remains constant in the steady state. 
+
+
+\begin{example*}
+This is an unnumbered example. It works just like the numbered version but won't have a number attached to it.
+\end{example*}
+
+\paragraph{Euler equation}
+
+Euler equation is given by combining the first-order and the envelope conditions.
+From the envelope condition:
+\begin{equation}
+v_{n}^{P}\left(\mathbf{1},k\right)=u'\left(c_{k}^{e}\right)\left(y_{kn}+p_{kn}^{e}\right),\ \forall n.
+\end{equation}
+Combining the two together yields the Euler equation.
+\end{document}

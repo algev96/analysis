@@ -1,0 +1,122 @@
+% Greek alphabet
+\def\e{\varepsilon}
+\def\a{\alpha}
+\def\t{\theta}
+\def\T{\Theta}
+\def\r{\rho}
+\def\f{\varphi}
+\def\F{\Phi}
+\def\s{\sigma}
+\def\k{\kappa}
+
+% -------------------------------------------------------------------------------------------
+% Other math
+\def\ind{\mathbf{1}} % Changed to mathbf since bbm is missing
+\def\prob{\mathbb{P}}
+\def\expect{\mathbb{E}}
+
+\def\hnext{h\,'}  % Shorthand for h-prime (next period human capital)
+\def\onext{\omega\,'}  % Shorthand for omega-prime (next period state)
+\def\EMA{\text{EMA}}  % For the EMA term
+% -------------------------------------------------------------------------------------------
+% Defines a new theorem-like environment named Definition. This can be used 
+% to style definitions consistently throughout the presentation.
+\newtheorem{Def}{Definition}
+
+% -------------------------------------------------------------------------------------------
+% Dynamically generates a string for the current month and year using the system's date. 
+% It maps numeric months (\month) to their full English names and appends the year (\year).
+%\newcommand*{\printdate}{%
+ %  \ifcase \month\or January\or February\or March\or April\or May\or June\or July\or
+  %  August\or September\or October\or November\or December\fi \space \number\year}
+%\catcode`\@=11
+%\def\chron@selectmonth#1{\ifcase#1\or Jan\or Feb\or Mar\or Apr\or May\or Jun\or Jul\or Aug\or %Sep\or Oct\or Nov\or Dec\fi}
+
+% -------------------------------------------------------------------------------------------
+% This creates a macro that formats input text (#1) in bold and a dark green color
+% -------------------------------------------------------------------------------------------
+% \newcommand{\highlightgreen}[1]{%
+%  \textbf{\textcolor{DarkGreen}{#1}}%
+
+% Option 8: Using script fonts
+\def\ysc{\mathscr{y}}  % Script y (requires mathrsfs package, which you already have)
+\def\yb{\mathbf{y}} 
+\def\ob{\mathbf{o}} 
+\def\Db{\mathbf{D}} 
+% Usage: $V^{\yscr}_{k}$
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+\newcommand{\noun}[1]{\textsc{#1}}
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Textclass specific LaTeX commands.
+\theoremstyle{plain}
+\newtheorem{thm}{\protect\theoremname}[section]
+\theoremstyle{plain}
+\newtheorem*{thm*}{\protect\theoremname}
+\theoremstyle{plain}
+\newtheorem{prop}{\protect\propositionname}[section]
+\theoremstyle{plain}
+\newtheorem*{prop*}{\protect\propositionname}
+\theoremstyle{plain}
+\newtheorem{cor}{\protect\corollaryname}[section]
+\theoremstyle{plain}
+\newtheorem{assumption}{\protect\assumptionname}
+\theoremstyle{plain}
+\newtheorem*{assumption*}{\protect\assumptionname}
+\theoremstyle{plain}
+\newtheorem{fact}{\protect\factname}[section]
+\theoremstyle{plain}
+\newtheorem*{fact*}{\protect\factname}
+
+\theoremstyle{definition}
+\newtheorem{defn}{\protect\definitionname}[section]
+\theoremstyle{definition}
+\newtheorem*{defn*}{\protect\definitionname}
+\theoremstyle{definition}
+\newtheorem{example}{\protect\examplename}[section]
+\theoremstyle{definition}
+\newtheorem*{example*}{\protect\examplename}
+\theoremstyle{definition}
+\newtheorem{xca}{\protect\exercisename}[section]
+\theoremstyle{definition}
+\newtheorem*{xca*}{\protect\exercisename}
+\theoremstyle{definition}
+\newtheorem{sol}{\protect\solutionname}[section]
+\theoremstyle{definition}
+\newtheorem*{sol*}{\protect\solutionname}
+
+\theoremstyle{remark}
+\newtheorem{rem}{\protect\remarkname}[section]
+\theoremstyle{remark}
+\newtheorem*{rem*}{\protect\remarkname}
+\theoremstyle{remark}
+\newtheorem{claim}{\protect\claimname}[section]
+\theoremstyle{remark}
+\newtheorem*{claim*}{\protect\claimname}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\newcommand{\lowdenom}[1]{\raisebox{-0.6ex}{$#1$}}
+\renewcommand\theenumi{(\roman{enumi})}
+\renewcommand\labelenumi{\theenumi}
+\renewcommand\qedsymbol{$\blacksquare$}
+\newcommand{\indep}{\rotatebox[origin=c]{90}{$\models$}}
+
+\providecommand{\assumptionname}{Assumption}
+\providecommand{\claimname}{Claim}
+\providecommand{\corollaryname}{Corollary}
+\providecommand{\definitionname}{Definition}
+\providecommand{\examplename}{Example}
+\providecommand{\exercisename}{Exercise}
+\providecommand{\factname}{Fact}
+\providecommand{\propositionname}{Proposition}
+\providecommand{\remarkname}{Remark}
+\providecommand{\solutionname}{Solution}
+\providecommand{\theoremname}{Theorem}
+
+\usepackage{babel}
+
+\makeatother
