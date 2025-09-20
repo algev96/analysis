@@ -58,3 +58,7 @@
 % make \subsubsection use \small
 \titleformat*{\subsubsection}{\small\bfseries}
 
+% Insert -0.5 cm of negative vertical space at the very top of every align*
+\AtBeginEnvironment{align*}{\vspace{-0.2cm}}
+\AtBeginEnvironment{equation*}{\vspace{-0.2cm}}
+

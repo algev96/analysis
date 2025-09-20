@@ -1,82 +1,287 @@
-%!TEX root = ./master.tex
-
-\section{Household Preferences}
-\subsection{Simplified Setting: no local gravity}
-\paragraph{Problem of the Adults:}assume quasi‐linear utility, where commuting imposes utility costs given by a matrix with generic element $\tau_{kn}$.
-
-\begin{itemize}
-    \item  An adult with state $\onext = (\hnext, z)$ in university $k$
-      \begin{equation*}
-      V^{\ob}(\onext,k) = \mathbb{E}\left[\max_{n} \left\{v_n \, (\onext) + \sigma^w \varepsilon_n \right\} \right]
-      \end{equation*}
-      where $\varepsilon_n$ is i.i.d Gumbel with $\{B_n\}_{n \in \mathcal{N}}$
-      \vspace{0.3cm}
-    
-    \item  \textbf{Utilities}: assume quasi-linear utility in consumption $log \, (\cdot)$, and commuting costs nominated in utility terms.  Then,  given wages per efficiency unit $\{\bar{w}_j\}_{j \in \mathcal{N}}$ indirect utility reads:
-      \begin{equation*}
-        v_n = \log \left(\frac{w_n (\onext)}{p_n^{1-\alpha}}\right) - \tau_{kn} = \log\,\left(\frac{\bar{w}_n \cdot \hnext}{P_n}\right) - \tau_{kn}
-      \end{equation*}
-      assuming consumption good is tradeable with price normalized to unity.
-      \vspace{0.3cm}
-\end{itemize}
-
-   
-    \paragraph {Workplace Probabilities:} assuming that the distribution of $\varepsilon_n$ is Gumbel, the probability of being in workplace $n$ is given by: 
-      \begin{equation*}
-        \pi_{kn}(\onext) =
-        \frac{
-          \exp\Bigl(B_n + \log\,\bigl[\tfrac{w_n(\onext)}{P_n}\bigr] - \tau_{kn}\Bigr)^{\sfrac{1}{\sigma^w}}
-        }{
-          \displaystyle\sum_{j}
-            \exp\Bigl(B_j + \log\,\bigl[\tfrac{w_j(\onext)}{P_j}\bigr] - \tau_{kj}\Bigr)^{\sfrac{1}{\sigma^w}}
-        }
-    \end{equation*}
-
-    \paragraph{Value of attending university $k$}
-    \begin{equation*}
-     V^{\ob}(\hnext,k) = \sigma^w \log\left[\sum_{j} \exp\left\{\frac{B_j + \log \left(\frac{w_j (\hnext)}{P_j}\right) - \tau_{kj}}{\sigma^w}\right\}\right]
-      \end{equation*}
-
-  \paragraph{Characterizing university-workplace flows:}define $ b_n = \exp\{B_n\}, \, \delta_{kn}^{-1} \equiv \exp\{-\tau_{kn}\}$. Then, the location probability can be rewritten as:
-\[
-\pi_{kn}(\hnext_k) = \frac{(b_n \tfrac{\bar w_n}{P_n}\,\delta_{kn}^{-1}  \, \hnext_k)^{\sfrac{1}{\sigma^w}}}{\lowdenom{\displaystyle\sum_{j} (b_j \tfrac{\bar w_j}{P_j}\,\delta_{kj}^{-1}  \hnext_k)^{\sfrac{1}{\sigma^w}}}} = \frac{(b_n \tfrac{\bar w_n}{P_n}\,\delta_{kn}^{-1} \, \hnext_k)^{\sfrac{1}{\sigma^w}}}{\lowdenom{\mathit{EMA}(\hnext_k)}} = \frac{(b_n \tfrac{\bar w_n}{P_n}\,\delta_{kn}^{-1})^{\sfrac{1}{\sigma^w}}}{\lowdenom{\overline{\mathit{EMA}}_k}}
-\]
-where, by definition, $\mathit{EMA}(\hnext_k) = \displaystyle\sum_{j} (b_j \tfrac{\bar w_j}{P_j}\,\delta_{kj}^{-1} \, \hnext_k)^{\sfrac{1}{\sigma^w}}$, and therefore:
-\[
-\mathit{EMA}(\hnext_k) = \displaystyle\sum_{j} (b_j \tfrac{\bar w_j}{P_j}\,\delta_{kj}^{-1} \, \hnext_k)^{\sfrac{1}{\sigma^w}} \;=\; (\hnext_k)^{\sfrac{1}{\sigma^w}} \, \overline{\mathit{EMA}}_k
-\]
-\newline
-In a similar manner, we can rewrite value of attending university $k$ as: 
-\[
-V^{\ob}(\hnext,k) = \sigma^w \log\left[\mathit{EMA}(\hnext_k)\right] = \sigma^w \log\left[(\hnext_k)^{\sfrac{1}{\sigma^w}} \cdot \overline{\mathit{EMA}}_k\right] = \log(\hnext_k) + \sigma^w \log(\overline{\mathit{EMA}}_k)
-\]
-\paragraph{Problem of the Young:} copy from slides.
-\paragraph{University probabilities:} assuming that the distribution of $\varepsilon_k$ is Gumbel, the probability of attending university $k$ is given by:
+ %!TEX root = ./master.tex
+\setlength{\parindent}{0pt}
+\section{Household Block}
+\subsection{Problem when Young}
+For high school student $h$ graduating in region $i$ and choosing field $f$, the value of attending university $k$ is:
 \begin{equation*}
-  \mu_{ij}(\omega) =
+  V^{\yb}\,(h,i) = \mathbb{E}\left[\max_{k \in \mathcal{E}(h)} \left\{u_{k|i} + \epsilon_k + \beta V_k^o(\hnext) \right\} \right]
+  \end{equation*}
+  where $\e_k$ is i.i.d across $\h$ and $k$, from Gumbel with location parameter $\{A_k\}_{k \in \mathcal{J}}$
+\subsubsection{University Demand Conditional on Field}
+Given ranking $\bar{h}_1 \geq \dots \geq \bar{h}_J$, measure of ability $h$ migrating from $i$ to matriculate from $j$ reads:
+\begin{align*}
+  \mu_{k|fi}(h) &= 
   \frac{
-    \exp\Bigl(A_j + U_j \,(\omega, i) + \beta V^{\ob}(\onext,k)\Bigr)^{\sfrac{1}{\sigma^e}}
+    \exp\left(\log A_k + u_{k|i} + \beta V^{\ob}_{k|fi}(\hnext) \right)^{\sfrac{1}{\lambda}}
   }{
-    \displaystyle\sum_{l \in \mathcal{E}(\omega)}
-      \exp\Bigl(A_l + U_l \,(\omega, i) + \beta V^{\ob}(\onext,l)\Bigr)^{\sfrac{1}{\sigma^e}} } \, \ind{(h \geq 0)}.
+    \displaystyle\sum_{l \in \mathcal{E}(h)}
+      \exp\left(\log A_l + u_{l|i} + \beta V^{\ob}_{l|fi}(\hnext) \right)^{\sfrac{1}{\lambda}}
+  } \cdot \ind(h \geq \bar{h}_k) 
+\end{align*}
+Define:
+\begin{equation*}
+\overline{EMA}_{fk|i} = \displaystyle\sum_{\tilde{o} \in \mathcal{O}} \displaystyle\sum_{j \in \mathcal{N}}\exp\Bigl(\log B_{\tilde{o}} + \gamma \, X_{j|ik} \Bigr)^{\sfrac{1}{\sigma^w}} \cdot \Bigl(\tfrac{\bar{w}_{\tilde{o}j} \, \tau_{kj}\, \chi_{f\tilde{o}}}{P_j}\Bigr)^{\sfrac{1}{\sigma^w}}
+\end{equation*} 
+
+In next section I show that program-sepcific value can be factorized in ability - related term and a return that is independent of human capital $\hnext$, thus making utility separable: 
+\begin{equation*}
+  V^{\ob}_{k|fi}(\hnext)  = \log\,(\hnext) + \sigma^w \log\,\overline{\mathit{EMA}}_{k|fi}
 \end{equation*}
 
-\paragraph{Expected utility:} a young agent with state $\omega = (h, z)$ in region $i$ has.
-\paragraph{Characterizing attendance probabilities:}define $a_k = \exp\{A_k\}, \, u_{ij} \equiv \exp \, \!\Bigl(u_{ij}\Bigr)$, and $\kappa \equiv \beta\,\sigma^{\,w}$. Then, the location probability can be rewritten as:
-Then, measure of students with state $\omega$ who choose to attend university $j$ can be represented as:
+Then, for $h\in H_k$:
+  \begin{align*} 
+    \mu_{k|fi}(h)  
+    &= \frac{
+      \exp\left(\log A_k + u_{k|i} + \beta\, (\log\,\hnext + \sigma^w \log\,\overline{\mathit{EMA}}_{k|fi})   \right)^{\sfrac{1}{\lambda}}
+    }{
+      \displaystyle \sum_{l \geq k} 
+      \exp\left(\log A_l + u_{l|i} + \beta\,(\log\,\hnext + \sigma^w \log\,\overline{\mathit{EMA}}_{l|fi} ) \right)^{\sfrac{1}{\lambda}}
+    }\\
+    & \\ 
+    &= \frac{
+      \left(A_k \, U_{k|i} \cdot (\hnext)^{\beta} \,\, \overline{\mathit{EMA}}_{k|fi}^{\,\beta\sigma^w}\,\right)^{\sfrac{1}{\lambda}}
+    }{
+      \displaystyle \sum_{l \geq k}
+      \left(A_l \, U_{l|i} \cdot (\hnext)^{\beta} \,\, \overline{\mathit{EMA}}_{l|fi}^{\,\beta\sigma^w}\,\right)^{\sfrac{1}{\lambda}}
+    }
+  \end{align*}
+
+\paragraph{Expected utility:}inclusive value of choosing field $f$ yields for someone with state $(h,i)$:
+\begin{align*}
+  V^{\yb}_{f|i}(h) 
+  &= \lambda \cdot \log\left(
+  \sum_{k \in \mathcal{E}(h)}
+  \exp\left(
+  \frac{\log A_k + u_{k|i} + \beta \, V_{k|fi}^{\ob}(\hnext)}{\lambda}
+  \right)
+  \right) \\
+  &= \lambda \cdot \log\left(
+  \sum_{k \in \mathcal{E}(h)}
+  \exp\left(
+  \frac{\log A_k + u_{k|i} + \beta \, \left(\log(\hnext) + \sigma^w \log\,\overline{\mathit{EMA}}_{k|fi} \right)}{\lambda}
+  \right)
+  \right)\\
+  &= \lambda \cdot \log\left(
+  \sum_{k \in \mathcal{E}(h)}
+  \left(
+  A_k \, U_{k|i} \cdot 
+  (\hnext)^{\beta} \,\, \overline{\mathit{EMA}}_{k|fi}^{\,\beta\sigma^w}\,
+  \right)^{\sfrac{1}{\lambda}}
+  \right)
+\end{align*}
+ which, rewriting explicitly using partition of $supp\, dF$, is equivalent to:
+ \vspace{0.2cm}
+  \begin{align*}
+    V^{\yb}(h, i) =
+    \begin{cases}
+      \displaystyle
+      \lambda \cdot \log\left(
+       X
+      \right), & \text{if } h \in H_1 \\[1.5ex]
+      \displaystyle
+      \lambda \cdot \log\left(
+          Y
+        \right)
+      \right), & \text{if } h \in H_j \\[1.5ex]
+      -\infty, & \text{o/w}
+    \end{cases}
+    \end{align*}
+
+    Assumption \textbf{A}: $\hnext = \phi_1(h) \, \phi_2\,(q_j)$.\\
+    Assumption \textbf{B}: disocunt factor $\beta$ is known and normalzied to unity.\\
+
+Under assumptions \textbf{(A-B)} expected utility from chooisng field $f$ simplifies to:
 \begin{equation*}
-  \mu_{ij}(\omega) =
-  \frac{
-  \left(a_j \, u_{ij}(\omega) \cdot \exp\Bigl[\kappa \log\bigl[\mathit{EMA}(\hnext_k)\bigr]\Bigr]\right)^{\sfrac{1}{\sigma^e}}
+  V^{\yb}_{f|i}(h) = \log \phi_1(h) + \lambda \cdot \log\left(
+    \sum_{k \in \mathcal{E}(h)}
+    \left(
+    A_k \, U_{k|i} \,\, \phi_2(q_k)\,\overline{\mathit{EMA}}_{k|fi}^{\,\sigma^w}\,
+    \right)^{\sfrac{1}{\lambda}}
+    \right) \equiv  \log \phi_1(h) + \lambda \cdot \log \bar{V}^{\yb}_{f|i}
+\end{equation*}
+
+\subsubsection{Field of Study Demand}
+\begin{align*} 
+  \mu_{f|i}(h) = \frac{
+    \exp\left(\lambda \cdot \log \bar{V}^{\yb}_{f|i}\right)
   }{
-  \lowdenom{\displaystyle\sum_{l \in \mathcal{E}(\omega)}
-  \left(a_l \, u_{il}(\omega) \cdot \exp\Bigl[\kappa \log\bigl[\mathit{EMA}(\hnext_l)\bigr]\Bigr]\right)^{\sfrac{1}{\sigma^e}}}
-  } =
-  \frac{
-  \left(a_j \, u_{ij}(\omega) \cdot \bigl[(\hnext_k)^{\sfrac{1}{\sigma^w}} \, \overline{\mathit{EMA}}_k\bigr]^{\kappa}\right)^{\sfrac{1}{\sigma^e}}}{
-  \lowdenom{\displaystyle\sum_{l \in \mathcal{E}(\omega)}
-  \left(a_l \, u_{il}(\omega) \cdot \bigl[(\hnext_l)^{\sfrac{1}{\sigma^w}} \, \overline{\mathit{EMA}}_l\bigr]^{\kappa}\right)^{\sfrac{1}{\sigma^e}}}}
-  \end{equation*}
+    \displaystyle \sum_{g\in \mathcal{F}} \exp\left(\lambda \cdot \log \bar{V}^{\yb}_{g|i}\right) 
+  } \equiv \mu_{f|i}
+\end{align*}
+
+\subsection{Problem when Old}
+An adult with state $\onext = (\hnext, i)$ in university $k$:
+\vspace{0.2cm}
+\begin{equation*}
+  V^{\ob}_{k|i}(\hnext) = \mathbb{E}\left[\max_{o,\,n} \left\{\log B_o + v_{on|fk} \, (\hnext) + \gamma \, X_{n|ik} + \sigma^w \varepsilon_{on} \right\} \right]
+\end{equation*}
+  where $\varepsilon_n$ is i.i.d Gumbel.\\
+
+Due to TE1V, probability of being in workplace $n$ is given by:
+\begin{align*}
+  \pi_{on|ik}\,(\hnext) &=
+ \frac{
+ \exp \Bigg(\frac{\log B_{o} + \gamma \, X_{n|ik} + \log\,\tfrac{w_{on|fk}(\hnext)}{P_n} }{\sigma^w}\Bigg)
+  }{
+    \displaystyle\sum_{\tilde{o} \in \mathcal{O}} \displaystyle\sum_{j \in \mathcal{N}}
+ \exp\Bigg(\frac{\log B_{\tilde{o}}+ \gamma \, X_{j|ik} + \log\,\tfrac{w_{\tilde{o}j|fk}(\hnext)}{P_j}}{\sigma^w}\Bigg)} \\
+ &= \frac{
+    \exp\Bigl(\log  B_{o} + \gamma \, X_{n|ik} \Bigr)^{\sfrac{1}{\sigma^w}} \cdot \Bigl(\tfrac{w_{on|fk}}{P_n}\Bigr)^{\sfrac{1}{\sigma^w}}}{
+     \lowdenom{\displaystyle\sum_{\tilde{o} \in \mathcal{O}} \displaystyle\sum_{j \in \mathcal{N}}\exp\Bigl(\log  B_{\tilde{o}} + \gamma \, X_{j|ik} \Bigr)^{\sfrac{1}{\sigma^w}} \cdot \Bigl(\tfrac{w_{\tilde{o}j|fk}}{P_j}\Bigr)^{\sfrac{1}{\sigma^w}}}}
+  \end{align*}
 
 
-  \subsection{With local gravity: imperfect transferability}
+As a result, workplace shares don't depend on $\hnext$:
+    \begin{equation*}
+      \pi_{on|ik}\,(\hnext) = \frac{
+          \exp\Bigl(\log B_{o} + \gamma \, X_{n|ik} \Bigr)^{\sfrac{1}{\sigma^w}} \cdot \Bigl(\tfrac{  \bar{w}_{on} \, \tau_{kn} \, \chi_{fo}}{P_n}\Bigr)^{\sfrac{1}{\sigma^w}}}{
+           \lowdenom{\displaystyle\sum_{\tilde{o} \in \mathcal{O}} \displaystyle\sum_{j \in \mathcal{N}}\exp\Bigl(B_{\tilde{o}} + \gamma \, X_{j|ik} \Bigr)^{\sfrac{1}{\sigma^w}} \cdot \Bigl(\tfrac{\bar{w}_{\tilde{o}j} \, \tau_{kj}\, \chi_{f\tilde{o}}}{P_j}\Bigr)^{\sfrac{1}{\sigma^w}}}} = \pi_{on|ik}
+      \end{equation*}
+
+
+And therefore value of attending program $k$:
+\begin{align*}
+  V^{\ob}_{k|i}(\hnext) 
+  &= \log(\hnext)  + \sigma^w \log \Biggl( \sum_{\tilde{o} \in \mathcal{O}} \sum_{j \in \mathcal{N}}
+      \exp\Bigl(\log B_{\tilde{o}} + \gamma X_{j|ik}\Bigr)^{\sfrac{1}{\sigma^w}} 
+      \cdot \Bigl(\tfrac{\bar{w}_{\tilde{o}j}\,\tau_{kj}\,\chi_{f\tilde{o}}}{P_j}\Bigr)^{\sfrac{1}{\sigma^w}} \Biggr) \\
+  &\equiv \log(\hnext) + \sigma^w \log\,\overline{\mathit{EMA}}_{fk}.
+\end{align*}
+  
+\newpage
+\section{Estimation}
+\subsection{Wage Equation}
+Given $\bar{w}_{on}$, wage rate for efficiency unit for occupation $o$ in region $n$, total renumeration for a graduate with post - university human capital $\hnext$ is:
+\begin{equation*}
+  w_{on|fk}\,(\hnext) = \bar{w}_{on} \, \tau_{kn} \, \chi_{fo} \, \hnext.
+\end{equation*}
+Plugging in the expression for $\hnext$, rewrite individual wage as:
+\begin{equation*}
+  w_{on|fk}\,(h) = \bar{w}_{on} \, \tau_{kn} \, \chi_{fo} \, \phi (q_k, h).
+\end{equation*}
+
+
+
+\subsection{Workplace Migration}
+Taking logs in workplace share, we get an expression that is independent of $\hnext$:
+\vspace{0.2cm}
+\begin{equation*}
+\log \, \pi_{on|ifk} = \frac{1}{\sigma^w}\, B_{o} + \frac{\gamma}{\sigma^w}\,X_{ikn} + \frac{1}{\sigma^w}\,\log\,\Bigl(\frac{\bar{w}_{on} \, \tau_{kn}\,\chi_{fo}}{P_n}\Bigr) - \log \, \overline{EMA}_{k|fi}
+\end{equation*}
+
+Estimating equation:
+\begin{equation*}
+\log \, \pi_{on|ik} = \delta_{o} + \delta_{on} + \delta_{kn} + \delta_{fo} + \delta_{fki} + \frac{\gamma}{\sigma^w}\,X_{ikn}
+\end{equation*}
+
+Estimation:
+\begin{itemize}
+  \item perfect collinearity: $\delta_o$ and $\delta_{on}$ can't be identified separately
+  \item  $X_{n|ik} = \left[\mathbf{1}(n=i)\right]$ with parameter of interest $\frac{\gamma}{\sigma^w}$
+  \item sparsity due to high dimensionaity $\implies$ estimate using Poisson regression weighted by number of observations
+  \item use estimates $\hat{\delta}_{fki}$ when estimating university demand
+\end{itemize}
+\subsection{University Demand: Field Level}
+
+
+\subsection{University Demand: Campus Level}
+Invoking independence of $h$ and taking logs:
+\begin{align*}
+ \log \mu_{k|fi} 
+  &= \frac{\log \left[A_k\cdot\phi_2(q_k) \right]}{\lambda} + \frac{u_{k|i}}{\lambda} + \frac{\sigma^w}{\lambda} \, \overline{EMA}_{k|fi} - \log \bar{V}^{\yb}_{f|i}
+\end{align*}
+
+
+\newpage
+\section{Simulating the Economy in Partial Equilibrium}
+To be added later.
+\section{Monopoly Admission Threshold with Scale Economies}
+For abosolutely continuous cdf, conditional expectation is strictly increasing in $\bar h$.
+\begin{align*}
+  m(\bar h)
+  &= E[h \mid h > \bar h]
+  = \bar h + \frac{1}{1 - F(\bar h)}
+      \int_{\bar h}^{\infty} \bigl[1 - F(u)\bigr]\,du, \\[1ex]
+  \frac{d m}{d \bar h}
+  &= 1 
+    + \frac{d}{d \bar h}
+      \Biggl(
+        \frac{\displaystyle\int_{\bar h}^{\infty}[1 - F(u)]\,du}
+             {\,1 - F(\bar h)\,}
+      \Biggr) \\[1ex]
+  &= 1 
+    + \frac{
+        -\bigl[1 - F(\bar h)\bigr]\,(1 - F(\bar h))
+        \;-\;\bigl(\displaystyle\int_{\bar h}^{\infty}[1 - F(u)]\,du\bigr)\,(-f(\bar h))
+      }{\bigl[1 - F(\bar h)\bigr]^2} \\[1ex]
+  &= \frac{f(\bar h)\,\displaystyle\int_{\bar h}^{\infty}[1 - F(u)]\,du}
+             {\bigl[1 - F(\bar h)\bigr]^2}
+  \;>\;0.
+  \end{align*}
+\subsection*{University Problem}
+Assume:
+\begin{align*}
+G(\bar h)&=1 - F(\bar h), \\%
+z(\bar h)&=\bar h^{\delta}, \quad \delta  > 0 \\%
+Q(\bar h, z)&=G(\bar h)\,\mu(z)\\%
+TC\,(Q, z)&=\frac{1}{A}\,z\,Q^{1-\alpha} \\%
+\pi(z,Q)&=\left[\bar p - AC(Q,z)\right]Q
+\end{align*}
+The first-order condition is
+\begin{align*}
+\frac{d\pi}{d\bar h}&=0
+\quad\Longleftrightarrow\quad
+\bar p\,\frac{dQ}{d\bar h}
+=\frac{d\,TC}{d\bar h}.
+\end{align*}
+Compute the derivatives:
+\begin{align*}
+\frac{dQ}{d\bar h}
+&=G'(\bar h)\,\bar h^{\delta}
+  +G(\bar h)\,\delta\,\bar h^{\delta-1},\\
+\frac{d\,TC}{d\bar h}
+&=\frac{1}{A}\bigl[\delta\,\bar h^{\delta-1}\,(G\,\bar h^{\delta})^{1-\alpha}
+  +(1-\alpha)\,\bar h^{\delta}\,(G\,\bar h^{\delta})^{-\alpha}
+  \bigl(G'(\bar h)\,\bar h^{\delta}+G(\bar h)\,\delta\,\bar h^{\delta-1}\bigr)\bigr].
+\end{align*}
+Hence the FOC becomes
+\begin{align*}
+&\bar p\bigl[G'(\bar h)\,\bar h^{\delta}+G(\bar h)\,\delta\,\bar h^{\delta-1}\bigr] \\
+&\quad=\frac{1}{A}\Bigl[\delta\,\bar h^{\delta-1}\,(G\,\bar h^{\delta})^{1-\alpha}
+  +(1-\alpha)\,\bar h^{\delta}\,(G\,\bar h^{\delta})^{-\alpha}
+  \bigl(G'(\bar h)\,\bar h^{\delta}+G(\bar h)\,\delta\,\bar h^{\delta-1}\bigr)\Bigr].
+\end{align*}
+The first-order condition $\pi'(\bar h)=0$ for a generic CDF $F$ (with density $f=F'$) follows from $G(\bar h)=1-F(\bar h)$ and $G'(\bar h)=-f(\bar h)$:
+\begin{align*}
+\bar p\Bigl[-f(\bar h)\,\mu\bigl(z(\bar h)\bigr)
+  +G(\bar h)\,\mu'\bigl(z(\bar h)\bigr)\,z'(\bar h)\Bigr]\\
+\quad=\frac{1}{A}\Bigl[z'(\bar h)\,Q(\bar h)^{1-\alpha}
+  +(1-\alpha)\,z(\bar h)\,Q(\bar h)^{-\alpha}\times\bigl(-f(\bar h)\,\mu\bigl(z(\bar h)\bigr)
+  +G(\bar h)\,\mu'\bigl(z(\bar h)\bigr)\,z'(\bar h)\bigr)\Bigr].
+\end{align*}
+\subsection*{Example: Pareto Distribution of Ability}
+\(G(\bar h)=h_0^{\kappa}\,\bar h^{-\kappa}\), one solves explicitly to get the interior threshold:
+\vspace{-0.4cm}
+\begin{equation*}
+\bar h^*
+=\;h_0^{\frac{\kappa\alpha}{\delta(1-\alpha)+\kappa\alpha}}
+\;\times\;
+\Biggl[
+  \frac{\bar p\,A\,(\delta-\kappa)}
+       {\delta+(1-\alpha)(\delta-\kappa)}
+\Biggr]^{\!1/\bigl[\delta(1-\alpha)+\kappa\alpha\bigr]}.
+\end{equation*}
+Equilibrium quality, number of slots and quality per student:
+\begin{align*}
+  z^* &= (\bar h^*)^{\delta}, \\[4pt]
+  Q^* &= h_0^{\kappa}\,(\bar h^*)^{\delta-\kappa}, \\[4pt]
+  \frac{z^*}{Q^*}
+    &=  h_{0}^{-\tfrac{\kappa\,\delta\,(1-\alpha)}{\Delta}}\;
+    \Biggl[
+       \frac{\bar p\,A\,(\delta-\kappa)}
+            {\;\delta+(1-\alpha)(\delta-\kappa)\;}
+    \Biggr]^{\tfrac{\kappa}{\Delta}},
+  \qquad
+  \Delta \;=\;\delta(1-\alpha)+\kappa\alpha.
+  \end{align*}
+
